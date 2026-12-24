@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.2
+
+- Somebody added to the whitelist can start the server by joining within a minute, and somebody taken off it no longer can. Before, the door kept the list of the moment the page was last saved
+
 ## 1.0.1
 
 - A server that was woken, started at once and stopped again right away no longer says "Starting" for a while

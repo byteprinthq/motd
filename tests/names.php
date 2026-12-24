@@ -49,6 +49,17 @@ $is(! str_contains($says($got), 'Good timing') && $wakes() === $before, 'who was
 $write(); $forget(); Door::settle($fresh()); sleep(11);
 $got = Client::join($port, 'Noa_2'); sleep(2);
 $is(! str_contains($says($got), 'Good timing') && $wakes() === $before, 'an empty whitelist: nobody', $got);
+// Added later, by the Players page or in the game: nobody saves the Server list page, only the look of every minute passes.
+$write(); $forget(); Door::settle($fresh()); sleep(11);
+$write('Kim_3'); $forget(); Door::watch(); sleep(11); $before = $wakes();
+$got = Client::join($port, 'Kim_3'); sleep(2);
+$is(str_contains($says($got), 'Good timing, Kim_3!'), 'a friend added to the whitelist since starts it within a minute', $got);
+for ($i = 0; $i < 20 && $wakes() === $before; $i++) { usleep(500_000); }
+$begun();
+$is($off(), 'off once more');
+$write(); $forget(); Door::watch(); sleep(11); $before = $wakes();
+$got = Client::join($port, 'Kim_3'); sleep(2);
+$is(! str_contains($says($got), 'Good timing') && $wakes() === $before, 'and one taken off it since starts nothing', $got);
 $sheet()->put(['wake' => ['who' => 'everybody', 'say' => null, 'sleep' => false, 'minutes' => 5]]); $forget(); Door::settle($fresh()); sleep(11);
 $got = Client::join($port, 'Anybody');
 $is(str_contains($says($got), 'Good timing, Anybody!'), 'everybody: no list holds anybody back', $got);

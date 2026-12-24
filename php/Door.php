@@ -161,16 +161,22 @@ final class Door
         return Cache::get("motd:trouble:$server->id");
     }
 
-    /** Every minute, and when a server gets another address: doors that must not stay as they are. Only the database is asked, unless there is one. */
+    /** Every minute, and when a server gets another address: doors that must not stay as they are. A node is only asked where one has to be looked at. */
     public static function watch(): void
     {
         foreach (self::servers('door') as $server) {
             $door = (new Sheet($server))->door();
-            if ($door === null || $door['node'] === $server->node_id && $door['to'] === $server->allocation?->port && ! self::isAddress($server, $door['port'])) {
+            if ($door === null) {
+                continue;
+            }
+            $moved = ! ($door['node'] === $server->node_id && $door['to'] === $server->allocation?->port && ! self::isAddress($server, $door['port']));
+            // The door holds a copy of the whitelist, to turn strangers away by itself. The list changes without this page: on the Players
+            // page, in the game, in the files. So it is read again, and the node is only told when something is different.
+            if (! $moved && ! (($door['names'] ?? false) && (new Sheet($server))->wake()['who'] === 'whitelist')) {
                 continue;
             }
             try {
-                self::settle($server);
+                self::settle($server, $moved);
             } catch (Throwable $trouble) {
                 self::trouble($server, $trouble);
             }
