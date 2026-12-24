@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "games": ["minecraft-java", "minecraft-proxy"],
+  "closing": "stays",
+  "limits": {
+    "wake": { "type": "switch", "default": true },
+    "icon": { "type": "switch", "default": true }
+  }
+}

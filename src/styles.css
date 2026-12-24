@@ -1,0 +1,171 @@
+/* Your classes start with motdx so they never touch the panel's. The colours are the panel's, so every theme fits. */
+
+/* The panel's quiet colour is hard to read on its cards. A part of the text colour in it reaches 4.5 to 1 in dark and in light. */
+.motdx-page, .motdx-dialog, .motdx-field { --motdx-quiet: color-mix(in oklab, var(--muted-foreground) 22%, var(--foreground)); }
+.motdx-page { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; text-align: start; }
+/* The button "Console" of the panel floats over the end of the page. */
+@media (max-width: 63.99rem) { .motdx-page { padding-block-end: 4.5rem; } }
+.motdx-page > * { min-inline-size: 0; }
+.motdx-page button, .motdx-foot button { text-transform: none; letter-spacing: normal; }
+.motdx-page :is(h2, h3, label, summary), .motdx-heading { text-transform: none; letter-spacing: normal; }
+.motdx-page :is(button, a, summary):focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+
+.motdx-card { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+.motdx-card > div:not([class]) { display: grid; gap: 1rem; }
+.motdx-title { font-size: 1.0625rem; font-weight: 600; color: var(--foreground); }
+.motdx-sub { font-size: .9375rem; font-weight: 600; color: var(--foreground); }
+.motdx-name { display: block; margin-block-end: .375rem; font-size: .875rem; font-weight: 500; color: var(--foreground); }
+.motdx-help { max-inline-size: 72ch; font-size: .8125rem; line-height: 1.5; color: var(--motdx-quiet); overflow-wrap: anywhere; }
+.motdx-page textarea { field-sizing: content; max-block-size: 16rem; }
+/* The panel's own quiet texts, too. */
+.motdx-page .input-help, .motdx-page > :first-child p { color: var(--motdx-quiet); }
+.motdx-more-in > div > .motdx-help { margin-block-start: .375rem; }
+.motdx-more-in > div > .motdx-buttons { margin-block-start: .625rem; }
+.motdx-wrong { color: color-mix(in oklab, var(--destructive) 55%, var(--foreground)); }
+.motdx-link { display: inline-flex; align-items: center; min-block-size: 2.5rem; font-size: .8125rem; color: var(--foreground); text-decoration: underline; text-decoration-color: var(--muted-foreground); text-underline-offset: 3px; cursor: pointer; transition: text-decoration-color 150ms ease-out, transform 150ms ease-out; }
+.motdx-link:hover { text-decoration-color: currentColor; }
+.motdx-link:active { transform: scale(.98); }
+.motdx-link:disabled { opacity: .5; cursor: default; }
+.motdx-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
+.motdx-buttons > button, .motdx-page .motdx-tall { min-block-size: 2.5rem; }
+.motdx-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr)); gap: 1rem; align-items: start; }
+.motdx-two.motdx-works { grid-template-columns: repeat(auto-fit, minmax(min(26rem, 100%), 1fr)); }
+.motdx-two > .motdx-buttons { grid-column: 1 / -1; }
+.motdx-short { max-inline-size: 22rem; }
+.motdx-rise { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; animation: motdx-rise 180ms ease-out; }
+.motdx-buttons.motdx-rise { display: flex; }
+@keyframes motdx-rise { from { opacity: 0; transform: translateY(6px); } }
+
+.motdx-address { display: grid; grid-template-columns: minmax(0, 1fr); gap: .5rem; padding-block-start: 1rem; border-block-start: 1px solid var(--border); }
+.motdx-address > .motdx-name { margin: 0; }
+.motdx-copy { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem 1rem; inline-size: 100%; max-inline-size: 32rem; min-block-size: 3rem; padding: .5rem .875rem; border: 1px solid var(--border); border-radius: .625rem; font-size: 1.0625rem; font-weight: 600; color: var(--foreground); font-variant-numeric: tabular-nums; text-align: start; cursor: pointer; transition: border-color 150ms ease-out, transform 150ms ease-out; }
+.motdx-copy bdi { overflow-wrap: anywhere; }
+.motdx-copy span { font-size: .8125rem; font-weight: 400; color: var(--motdx-quiet); }
+.motdx-copy:hover { border-color: var(--primary); }
+.motdx-copy:active { transform: scale(.99); }
+.motdx-more summary { display: list-item; min-block-size: 2.5rem; padding-block: .625rem; font-size: .875rem; color: var(--foreground); cursor: pointer; }
+.motdx-more-in { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; padding-block: .5rem; animation: motdx-rise 180ms ease-out; }
+.motdx-record { margin-block-start: .5rem; padding: .625rem .75rem; border: 1px solid var(--border); border-radius: .5rem; font-family: var(--font-mono, monospace); font-size: .8125rem; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--foreground); text-align: start; }
+
+.motdx-setup .motdx-copy { margin-block-start: .5rem; }
+.motdx-code { font-size: .8125rem; font-weight: 400; }
+.motdx-code bdi { font-family: var(--font-mono, monospace); }
+.motdx-setup { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; gap: .75rem; margin-block-start: 1rem; }
+.motdx-card > .motdx-setup { margin-block-start: 0; }
+.motdx-setup ol { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; inline-size: 100%; padding-inline-start: 1.25rem; list-style: decimal; font-size: .875rem; line-height: 1.5; color: var(--foreground); }
+.motdx-setup li { display: list-item; }
+.motdx-setup li > .motdx-help { margin-block-start: .375rem; }
+
+.motdx-states { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+.motdx-tabs { display: flex; flex-wrap: wrap; gap: .5rem; }
+.motdx-tab { display: inline-flex; align-items: center; gap: .5rem; min-block-size: 2.5rem; padding: .375rem .875rem; border: 1px solid var(--border); border-radius: .625rem; font-size: .875rem; color: var(--foreground); cursor: pointer; transition: border-color 150ms ease-out, transform 150ms ease-out; }
+.motdx-tab:hover { border-color: var(--motdx-quiet); }
+.motdx-tab:active { transform: scale(.98); }
+.motdx-tab[aria-selected='true'] { border-color: var(--primary); font-weight: 600; }
+.motdx-now { display: inline-flex; align-items: center; gap: .375rem; font-size: .75rem; font-weight: 400; color: var(--motdx-quiet); }
+.motdx-now::before { content: ''; inline-size: .5rem; block-size: .5rem; border-radius: .25rem; background: var(--primary); }
+.motdx-state { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; align-items: start; }
+.motdx-editor { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; min-inline-size: 0; }
+@media (min-width: 72rem) {
+    .motdx-state { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; }
+    .motdx-preview { position: sticky; inset-block-start: 1rem; }
+}
+
+/* The game is dark in every theme. */
+.motdx-preview { display: grid; grid-template-columns: minmax(0, 1fr); gap: .75rem; min-inline-size: 0; }
+.motdx-game { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; padding: 1rem; border: 1px solid var(--border); border-radius: .75rem; background: #17181c; color: #fff; font-size: .9375rem; line-height: 1.4; animation: motdx-rise 160ms ease-out; }
+.motdx-entry { display: grid; grid-template-columns: 4rem minmax(0, 1fr); gap: .75rem; text-align: start; }
+.motdx-entry img, .motdx-noicon { inline-size: 4rem; block-size: 4rem; border-radius: .375rem; }
+.motdx-noicon { border: 1px solid #5c5f69; border-radius: .75rem; }
+.motdx-entry-top { display: flex; align-items: center; gap: .5rem; }
+.motdx-entry-name { flex: 1; min-inline-size: 0; overflow-wrap: anywhere; }
+.motdx-entry-count { color: #aaa; font-variant-numeric: tabular-nums; }
+.motdx-entry-version { max-inline-size: 55%; overflow: hidden; color: #ff5555; text-overflow: ellipsis; white-space: nowrap; }
+.motdx-entry-bars { flex: none; inline-size: 1.25rem; block-size: .875rem; fill: #55d66b; }
+.motdx-entry-bars[data-odd] { fill: #5c5f69; }
+.motdx-entry-lines { min-inline-size: 0; }
+.motdx-entry-lines p { overflow: hidden; white-space: pre; text-align: start; }
+/* The game itself always reads from the left, whatever the language of the panel. The lines say dir='ltr' themselves: an extension for languages turns "left" round. */
+.motdx-page :is(.motdx-entry, .motdx-tip, .motdx-ready li > button) p { text-align: start; }
+/* Text without a colour of its own is white there, also when the panel is light. */
+.motdx-page :is(.motdx-entry-name, .motdx-entry-lines p, .motdx-tip p, .motdx-joining > div p, .motdx-ready li > button p) { color: #fff; }
+/* The game begins on the left in every language. */
+.motdx-page .motdx-entry .motdx-entry-name { color: #b4b7c1; font-style: italic; text-align: start; }
+.motdx-page .motdx-entry-name [dir='rtl'] { font-style: normal; }
+.motdx-game-label { font-size: .8125rem; color: #b4b7c1; }
+.motdx-hover, .motdx-joining { display: grid; grid-template-columns: minmax(0, 1fr); gap: .5rem; padding-block-start: 1rem; border-block-start: 1px solid #34363e; }
+.motdx-game.motdx-joining { padding: 1rem; border: 1px solid var(--border); }
+.motdx-tip { justify-self: start; max-inline-size: 100%; padding: .5rem .75rem; border: 1px solid #4a4d58; border-radius: .5rem; background: #101114; white-space: pre-wrap; overflow-wrap: anywhere; }
+.motdx-joining > div p { text-align: center; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.motdx-ready { display: grid; gap: .625rem; }
+.motdx-ready ul { display: grid; gap: .5rem; }
+.motdx-ready li > button { display: block; inline-size: 100%; padding: .625rem .875rem; border: 1px solid var(--border); border-radius: .625rem; background: #17181c; font-size: .875rem; line-height: 1.4; text-align: start; cursor: pointer; transition: border-color 150ms ease-out, transform 150ms ease-out; }
+.motdx-ready li > .motdx-help { margin-block: .5rem .25rem; }
+.motdx-ready li > button p { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.motdx-ready li > button:hover { border-color: var(--motdx-quiet); }
+.motdx-ready li > button:active { transform: scale(.99); }
+.motdx-ready li > button[aria-pressed='true'] { border-color: var(--primary); }
+
+.motdx-writer { display: grid; grid-template-columns: minmax(0, 1fr); gap: .5rem; }
+.motdx-writer > .motdx-name { margin: 0; }
+/* The colours belong to the game, and the game is dark. */
+.motdx-field-text { padding: .75rem; border: 1px solid var(--border); border-radius: .5rem; background: #17181c; color: #aaa; font-size: .9375rem; line-height: 1.5; text-align: start; white-space: pre-wrap; overflow-wrap: anywhere; caret-color: #fff; outline: none; }
+.motdx-field-text:focus { border-color: var(--primary); box-shadow: 0 0 0 2px color-mix(in oklab, var(--ring) 50%, transparent); }
+.motdx-field-text[aria-invalid='true'] { border-color: var(--destructive); }
+.motdx-field-text[aria-disabled] { opacity: .75; cursor: default; }
+.motdx-field-text [data-odd] { background: #34363e; border-radius: .1875rem; }
+.motdx-writer-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1rem; }
+.motdx-writer-top .motdx-name { margin: 0; }
+/* Room for the longest month in seven languages, beside the arrow of the panel's field. On a phone the time stands below. */
+.motdx-when { display: flex; flex-wrap: wrap; gap: .5rem; max-inline-size: 28rem; }
+.motdx-when > .motdx-day { flex: 1 1 5.25rem; }
+.motdx-when > .motdx-month { flex: 2 1 12rem; }
+.motdx-when > .motdx-clock { flex: 1 1 6.5rem; }
+.motdx-paused { display: block; margin-block-start: .375rem; }
+.motdx-writer textarea { font-family: var(--font-mono, monospace); font-size: .875rem; }
+.motdx-codes { display: grid; gap: .5rem; }
+.motdx-colours { display: grid; grid-template-columns: repeat(auto-fill, minmax(2rem, 1fr)); max-inline-size: 36rem; }
+.motdx-colour { display: grid; place-items: center; block-size: 2rem; cursor: pointer; }
+.motdx-colour span { inline-size: 1.25rem; block-size: 1.25rem; border: 1px solid var(--border); border-radius: .375rem; transition: transform 140ms ease-out; }
+.motdx-colour:hover span { transform: scale(1.15); }
+.motdx-colour:active span { transform: scale(.92); }
+.motdx-chips { display: flex; flex-wrap: wrap; gap: .375rem; }
+.motdx-chip { display: inline-flex; align-items: center; gap: .5rem; min-block-size: 2rem; padding: .25rem .625rem; border: 1px solid var(--border); border-radius: .5rem; font-size: .8125rem; color: var(--foreground); cursor: pointer; transition: border-color 150ms ease-out, transform 150ms ease-out; }
+.motdx-chip:hover { border-color: var(--motdx-quiet); }
+.motdx-chip:active { transform: scale(.97); }
+.motdx-chip:focus-within { outline: 2px solid var(--ring); outline-offset: 2px; }
+.motdx-chip input { inline-size: 1.25rem; block-size: 1.25rem; padding: 0; border: 0; border-radius: .375rem; background: none; cursor: pointer; }
+.motdx-chip input::-webkit-color-swatch-wrapper { padding: .125rem; }
+.motdx-chip input::-webkit-color-swatch { border: 0; border-radius: .25rem; }
+.motdx-chip input::-moz-color-swatch { border: 0; border-radius: .25rem; }
+.motdx-chip[data-style='l'] { font-weight: 700; }
+.motdx-chip[data-style='o'] { font-style: italic; }
+.motdx-chip[data-style='n'] { text-decoration: underline; }
+.motdx-chip[data-style='m'] { text-decoration: line-through; }
+@media (pointer: coarse), (max-width: 47.99rem) {
+    .motdx-colours { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+    .motdx-colour, .motdx-chip { min-block-size: 2.5rem; }
+}
+
+.motdx-who { display: grid; gap: .5rem; }
+.motdx-choice { display: block; padding: .625rem .875rem; border: 1px solid var(--border); border-radius: .625rem; font-size: .875rem; color: var(--foreground); cursor: pointer; transition: border-color 150ms ease-out, transform 150ms ease-out; }
+.motdx-choice input { position: absolute; opacity: 0; pointer-events: none; }
+.motdx-choice:hover { border-color: var(--motdx-quiet); }
+.motdx-choice:active { transform: scale(.98); }
+.motdx-choice[data-on] { border-color: var(--primary); font-weight: 600; }
+.motdx-choice .motdx-help { display: block; margin-block-start: .25rem; font-weight: 400; }
+.motdx-choice[data-off] { cursor: default; }
+.motdx-choice:focus-within { outline: 2px solid var(--ring); outline-offset: 2px; }
+
+/* The panel has its console button in the lowest corner. */
+.motdx-bar { position: sticky; inset-block-end: 4rem; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; padding: .75rem 1rem; border: 1px solid var(--border); border-radius: .75rem; background: var(--popover, var(--card)); font-size: .875rem; color: var(--foreground); box-shadow: 0 8px 24px rgb(0 0 0 / .25); animation: motdx-rise 180ms ease-out; }
+.motdx-dialog + .motdx-dialog { margin-block-start: .75rem; }
+.motdx-dialog { font-size: .9375rem; line-height: 1.5; text-align: start; }
+.motdx-heading { display: block; text-align: start; }
+.motdx-heading[dir='rtl'] { min-inline-size: min(29rem, 100vw - 9rem); }
+.motdx-foot { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .75rem; }
+
+@media (prefers-reduced-motion: reduce) {
+    .motdx-page *, .motdx-page *::before { animation: none !important; transition: none !important; }
+}

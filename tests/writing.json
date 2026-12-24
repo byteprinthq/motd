@@ -1,0 +1,21 @@
+{
+  "fill": [
+    ["{name} is off[[, back at {next_start}]].", {"name": "Survival", "next_start": ""}, "Survival is off."],
+    ["{name} is off[[, back at {next_start}]].", {"name": "Survival", "next_start": "18:00"}, "Survival is off, back at 18:00."],
+    ["[[{reason}. ]][[Back {next_start}]]", {"reason": "New world"}, "New world. "],
+    ["[[a\nb {reason}]]c", {}, "c"],
+    ["{unknown} {name}", {"name": "§aGreen §#ff0000red§"}, "{unknown} Green red"],
+    ["[[no value]] [1.21]", {}, "no value [1.21]"],
+    ["{name}", {"name": "{reason}", "reason": "x"}, "{reason}"],
+    ["مرحبًا {player}!", {"player": "Alex"}, "مرحبًا Alex!"]
+  ],
+  "pieces": [
+    ["plain", [{"text": "plain"}]],
+    ["§aGo§lbold§cred", [{"text": "Go", "colour": "#55ff55"}, {"text": "bold", "colour": "#55ff55", "bold": true}, {"text": "red", "colour": "#ff5555"}]],
+    ["§#FF8800hex§rback", [{"text": "hex", "colour": "#ff8800"}, {"text": "back"}]],
+    ["§K§Lx", [{"text": "x", "odd": true, "bold": true}]],
+    ["§zodd §", [{"text": "§zodd §"}]],
+    ["§#12345short", [{"text": "§#12345short"}]],
+    ["§a\n§b", [{"text": "\n", "colour": "#55ff55"}]]
+  ]
+}
