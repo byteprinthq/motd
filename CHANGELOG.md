@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.3
+
+- Every page of the panel starts faster: the addresses of Server List are only read when somebody asks for them
+
 ## 1.0.2
 
 - Somebody added to the whitelist can start the server by joining within a minute, and somebody taken off it no longer can. Before, the door kept the list of the moment the page was last saved

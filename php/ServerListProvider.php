@@ -33,7 +33,10 @@ final class ServerListProvider extends ExtensionProvider
         $this->registerSettings(new ExtensionSettingsDefinition($this->settings(), $this->form($say)));
         $this->registerFields(Egg::class, EggFields::class);
         $this->registerFields(Node::class, NodeFields::class);
-        $this->registerApiRoutes();
+        // Only for our own addresses: routes nobody asks for make every page of the panel slower.
+        if (OwnRoutes::needed($this->id())) {
+            $this->registerApiRoutes();
+        }
         $this->registerCommands([CloseCommand::class]);
         $this->registerSchedule(function (Schedule $schedule): void {
             $schedule->call(Door::refreshAll(...))->everyFiveMinutes()->name('motd:doors')->withoutOverlapping(5);
