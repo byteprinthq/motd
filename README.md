@@ -93,9 +93,17 @@ With a domain of your own nobody sees a port: the page shows the SRV record to a
 
 ## Install
 
-    byp install https://github.com/byteprinthq/motd
+You need Pterodactyl v2 and the extension [Node](https://github.com/byteprinthq/node), 1.1 or newer, with its program on each node.
 
-You need Pterodactyl v2, [byp](https://github.com/byteprinthq/byteprint) and the extension [Node](https://github.com/byteprinthq/node), 1.1 or newer, with its program on each node.
+**In the panel.** Download the `.pteroext` file of the [newest release](https://github.com/byteprinthq/motd/releases/latest). In the admin area open **Extensions**, press **Install**,
+choose the file and tick **Enable after install**. For an update do the same with the newer file; the panel asks before it replaces the old one.
+
+**With one press.** Our free page [Byteprint](https://github.com/byteprinthq/byteprint#install) in the admin area lists all our extensions, installs and updates them, and goes back when
+you do not like a version. You bring it into the panel once.
+
+**With one line.** [byp](https://github.com/byteprinthq/byteprint) is our free tool for the machine the panel runs on. It installs, updates and takes back:
+
+    byp install https://github.com/byteprinthq/motd
 
 **Ports on each machine:** each server that uses this needs a port of its own there. From version 1.3 on, Node sets 20 aside when a node is connected. For a node that was
 connected before, the page Node has "Set up ports" in the menu of the node: one command that does it. Open the ports it names (TCP) in the firewall and create no allocations there.
