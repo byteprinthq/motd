@@ -14,10 +14,10 @@ use Throwable;
 final class Sleep
 {
     /** Once a minute. */
-    public static function look(): void
+    public static function look(float $until = INF): void
     {
         $owner = new Owner;
-        $end = microtime(true) + 45;
+        $end = min($until, microtime(true) + 45);
         foreach (Door::servers('sleeps')->shuffle() as $server) {
             if (microtime(true) > $end) {
                 return;
@@ -28,9 +28,16 @@ final class Sleep
 
                 continue;
             }
+            if (Round::leftOut($server->node_id)) {
+                // Not known means not empty.
+                Cache::forget(self::key($server));
+
+                continue;
+            }
             try {
                 self::one($server, $owner);
-            } catch (Throwable) {
+            } catch (Throwable $trouble) {
+                Door::silent($server, $trouble);
                 // Not known means not empty.
                 Cache::forget(self::key($server));
             }
@@ -90,7 +97,7 @@ final class Sleep
 
     private static function silentKey(Server $server): string
     {
-        return "motd:silent:$server->id";
+        return "motd:server-silent:$server->id";
     }
 
     private static function key(Server $server): string

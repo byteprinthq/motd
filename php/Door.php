@@ -150,6 +150,14 @@ final class Door
     }
 
     /** What went wrong at the last try, for the page. */
+    /** A node that does not answer is not asked for its other servers. */
+    public static function silent(Server $server, Throwable $trouble): void
+    {
+        if (Round::noAnswer($trouble) || $trouble instanceof Trouble && $trouble->reason === 'silent') {
+            Round::leaveOut($server->node_id);
+        }
+    }
+
     public static function trouble(Server $server, ?Throwable $trouble): void
     {
         $key = "motd:trouble:$server->id";
@@ -162,9 +170,21 @@ final class Door
     }
 
     /** Every minute, and when a server gets another address: doors that must not stay as they are. A node is only asked where one has to be looked at. */
-    public static function watch(): void
+    /** Asked before anything runs: is there a server with one of these settings? */
+    public static function waits(string ...$keys): bool
     {
-        foreach (self::servers('door') as $server) {
+        return (bool) rescue(fn (): bool => ExtensionSetting::query()->where('extension', 'motd')->whereIn('key', $keys)->whereNotNull('server_id')->exists(), false, false);
+    }
+
+    public static function watch(float $until = INF): void
+    {
+        foreach (self::servers('door')->shuffle() as $server) {
+            if (microtime(true) > $until) {
+                return;
+            }
+            if (Round::leftOut($server->node_id)) {
+                continue;
+            }
             $door = (new Sheet($server))->door();
             if ($door === null) {
                 continue;
@@ -178,6 +198,7 @@ final class Door
             try {
                 self::settle($server, $moved);
             } catch (Throwable $trouble) {
+                self::silent($server, $trouble);
                 self::trouble($server, $trouble);
             }
         }
@@ -198,21 +219,28 @@ final class Door
     }
 
     /** Every few minutes: times pass, names, ports and states change. */
-    public static function refreshAll(): void
+    public static function refreshAll(float $until = INF): void
     {
-        $end = microtime(true) + 45;
+        $end = min($until, microtime(true) + 45);
         foreach (self::servers('on')->merge(self::servers('door'))->unique('id')->shuffle() as $server) {
             if (microtime(true) > $end) {
                 return;
+            }
+            if (Round::leftOut($server->node_id)) {
+                continue;
             }
             try {
                 $sheet = new Sheet($server);
                 if ($sheet->isOn() && Cache::add("motd:icon:$server->id", 1, 3600)) {
                     $sheet->lookAtIcon();
                 }
+                if (Round::leftOut($server->node_id)) {
+                    continue;
+                }
                 self::settle($server, look: false);
             } catch (Throwable $trouble) {
                 // A silent node has its last answer. The next look is in five minutes.
+                self::silent($server, $trouble);
                 self::trouble($server, $trouble);
             }
         }

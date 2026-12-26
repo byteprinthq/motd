@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.4
+
+- Quieter in the background: nothing runs on the schedule of the panel while nothing is planned or waiting
+- What asks a node runs in the queue of the panel, no longer inside its schedule: a node that is slow holds up no schedule of a server, and one that does not answer is left alone for a while
+
 ## 1.0.3
 
 - Every page of the panel starts faster: the addresses of Server List are only read when somebody asks for them

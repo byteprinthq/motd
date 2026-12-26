@@ -39,9 +39,16 @@ final class ServerListProvider extends ExtensionProvider
         }
         $this->registerCommands([CloseCommand::class]);
         $this->registerSchedule(function (Schedule $schedule): void {
-            $schedule->call(Door::refreshAll(...))->everyFiveMinutes()->name('motd:doors')->withoutOverlapping(5);
-            $schedule->call(Door::watch(...))->everyMinute()->name('motd:watch')->withoutOverlapping(5);
-            $schedule->call(Sleep::look(...))->everyMinute()->name('motd:sleep')->withoutOverlapping(5);
+            // All three ask nodes: the schedule only puts them into the queue, and only when a server uses them.
+            $schedule->call(function (): void {
+                Round::dispatch('doors');
+            })->everyFiveMinutes()->name('motd:doors')->withoutOverlapping(5)->when(fn (): bool => Door::waits('on', 'door'));
+            $schedule->call(function (): void {
+                Round::dispatch('watch');
+            })->everyMinute()->name('motd:watch')->withoutOverlapping(5)->when(fn (): bool => Door::waits('door'));
+            $schedule->call(function (): void {
+                Round::dispatch('sleep');
+            })->everyMinute()->name('motd:sleep')->withoutOverlapping(5)->when(fn (): bool => Door::waits('sleeps'));
         });
         Program::answerDoorsWith(Answer::class);
         // Switched off or removed: no door stays behind.

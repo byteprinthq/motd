@@ -59,7 +59,10 @@ final class Picture
             $there = array_filter($files->getDirectory('/'), static fn (array $one): bool => ($one['name'] ?? '') === self::FILE && ($one['file'] ?? false));
 
             return $there === [] ? null : self::of($files->getContent(self::FILE, 1024 * 1024));
-        } catch (Throwable) {
+        } catch (Throwable $trouble) {
+            // A node that does not answer is not asked again by the schedule for a while.
+            Door::silent($server, $trouble);
+
             return null;
         }
     }
