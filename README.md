@@ -2,7 +2,7 @@
 
 People who open their Minecraft server list always read something useful, also while your server is off, starts, is stopped for work, installs or is suspended.
 
-Made by [Zrzur](https://zrzur.com), part of [Byteprint](https://github.com/byteprinthq): extensions and a new look for Pterodactyl v2.
+Made by [Zrzur](https://zrzur.com), part of [Bloxent](https://github.com/bloxent): extensions and a new look for Pterodactyl v2.
 
 ![The Server list page with its switch, address and preview](art/page.webp)
 
@@ -93,17 +93,17 @@ With a domain of your own nobody sees a port: the page shows the SRV record to a
 
 ## Install
 
-You need Pterodactyl v2 and the extension [Node](https://github.com/byteprinthq/node), 1.1 or newer, with its program on each node.
+You need Pterodactyl v2 and the extension [Node](https://github.com/bloxent/node), 1.1 or newer, with its program on each node.
 
-**In the panel.** Download the `.pteroext` file of the [newest release](https://github.com/byteprinthq/motd/releases/latest). In the admin area open **Extensions**, press **Install**,
+**In the panel.** Download the `.pteroext` file of the [newest release](https://github.com/bloxent/motd/releases/latest). In the admin area open **Extensions**, press **Install**,
 choose the file and tick **Enable after install**. For an update do the same with the newer file; the panel asks before it replaces the old one.
 
-**With one press.** Our free page [Byteprint](https://github.com/byteprinthq/byteprint#install) in the admin area lists all our extensions, installs and updates them, and goes back when
+**With one press.** Our page [Bloxent](https://github.com/bloxent/bloxent#install) in the admin area lists all our extensions, installs and updates them, and goes back when
 you do not like a version. You bring it into the panel once.
 
-**With one line.** [byp](https://github.com/byteprinthq/byteprint) is our free tool for the machine the panel runs on. It installs, updates and takes back:
+**With one line.** [blx](https://github.com/bloxent/bloxent) is our tool for the machine the panel runs on. It installs, updates and takes back:
 
-    byp install https://github.com/byteprinthq/motd
+    blx install https://github.com/bloxent/motd
 
 **Ports on each machine:** each server that uses this needs a port of its own there. From version 1.3 on, Node sets 20 aside when a node is connected. For a node that was
 connected before, the page Node has "Set up ports" in the menu of the node: one command that does it. Open the ports it names (TCP) in the firewall and create no allocations there.
@@ -173,24 +173,24 @@ It looks at the whitelist again every five minutes, so a new name can start the 
 
 ## With Plans
 
-With the extension [Plans](https://github.com/byteprinthq/plans) you decide per group of eggs whether a server has this page at all, whether joining may start it (and whether it may be stopped when nobody is on)
+With the extension [Plans](https://github.com/bloxent/plans) you decide per group of eggs whether a server has this page at all, whether joining may start it (and whether it may be stopped when nobody is on)
 and whether it may have icons of its own. Lowering takes nothing away: addresses that exist keep answering with their texts, and pictures already chosen are still shown. While joining is not given, or the page is closed,
 joining does not start the server and it is not stopped for being empty. What was set is kept and works again once you open it. Without Plans nothing changes. `tests/plans.php` tries this with a stand-in.
 
 ## Remove it
 
-    byp remove motd
+    blx remove motd
 
 The ports are closed on all nodes that answer at that moment, and what people wrote is deleted. To be sure, run `php artisan motd:close` before: it says when a node did
 not answer. If you only switch the extension off, the ports close as well, the texts stay, and the same addresses come back within five minutes after you switch it on again.
 
 ## Build it yourself
 
-    byp dev
+    blx dev
 
 ## Made by Zrzur
 
-This is part of [Byteprint](https://github.com/byteprinthq), a volunteer project by [Zrzur](https://zrzur.com), the open-source group chat for friends and communities.
+This is part of [Bloxent](https://github.com/bloxent), a volunteer project by [Zrzur](https://zrzur.com), the open-source group chat for friends and communities.
 Questions and wishes: the issues here, or the [Zrzur server](https://zrzur.cc/zrzur).
 
 ## Licence
@@ -204,3 +204,5 @@ Questions and wishes: the issues here, or the [Zrzur server](https://zrzur.cc/zr
 - Parts that came from others keep their own licence. They are named in the file.
 
 The source is open to read; it is not "open source" in the sense of the Open Source Initiative, because of the third point.
+
+The line "Bloxent by Zrzur" has to stay visible. Where it is removed or hidden, the extensions of Bloxent stop until it is back. The panel, its servers and its files are not touched, and nothing is sent to us. Other changes to the code are allowed as the license says.
